@@ -1,32 +1,18 @@
-import AIPanel from './panels/AIPanel';
-import LesionOverlay from './viewport/LesionOverlay';
+import PRETEXTTool from './panels/PRETEXTTool';
 
-const ohifExtensionAi = {
+const ohifExtensionAI = {
   id: 'ohif-extension-ai',
-  meta: {
-    name: 'OHIF AI Analysis',
-    version: '1.0.0',
-    description: 'AI-powered lesion detection and RECIST analysis',
-  },
-  getPanelModule({ servicesManager }) {
+  getPanelModule: () => {
     return [
       {
-        name: 'AIPanel',
-        iconName: 'tab-patient-info',
-        iconLabel: 'AI',
-        label: 'AI Analysis',
-        component: AIPanel,
-      },
-    ];
-  },
-  getViewportOverlayModule({ servicesManager }) {
-    return [
-      {
-        name: 'lesionOverlay',
-        component: LesionOverlay,
+        name: 'PRETEXTTool',
+        iconName: 'tab-linear',
+        iconLabel: 'PRETEXT',
+        label: 'PRETEXT Staging',
+        component: PRETEXTTool,
       },
     ];
   },
 };
 
-export default ohifExtensionAi;
+export default ohifExtensionAI;

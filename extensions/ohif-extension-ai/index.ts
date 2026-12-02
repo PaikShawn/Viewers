@@ -1,1 +1,3 @@
-export { default } from './src/index';
+import extension from './src';
+
+export default extension;

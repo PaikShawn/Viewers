@@ -1,6 +1,9 @@
 import i18n from 'i18next';
 import { id } from './id';
-import { initToolGroups, toolbarButtons, cornerstone,
+import {
+  initToolGroups,
+  toolbarButtons,
+  cornerstone,
   ohif,
   dicomsr,
   dicomvideo,
@@ -9,7 +12,7 @@ import { initToolGroups, toolbarButtons, cornerstone,
   extensionDependencies as basicDependencies,
   mode as basicMode,
   modeInstance as basicModeInstance,
- } from '@ohif/mode-basic';
+} from '@ohif/mode-basic';
 
 export const tracked = {
   measurements: '@ohif/extension-measurement-tracking.panelModule.trackedMeasurements',
@@ -17,9 +20,14 @@ export const tracked = {
   viewport: '@ohif/extension-measurement-tracking.viewportModule.cornerstone-tracked',
 };
 
+export const pretext = {
+  panel: 'ohif-extension-ai.panelModule.PRETEXTTool',
+};
+
 export const extensionDependencies = {
   ...basicDependencies,
   '@ohif/extension-measurement-tracking': '^3.0.0',
+  'ohif-extension-ai': '^0.0.1',
 };
 
 export const longitudinalInstance = {
@@ -28,14 +36,14 @@ export const longitudinalInstance = {
   props: {
     ...basicLayout.props,
     leftPanels: [tracked.thumbnailList],
-    rightPanels: [cornerstone.segmentation, tracked.measurements],
+    rightPanels: [pretext.panel, cornerstone.segmentation, tracked.measurements],
     viewports: [
       {
         namespace: tracked.viewport,
         displaySetsToDisplay: basicLayout.props.viewports[0].displaySetsToDisplay,
       },
     ],
-  }
+  },
 };
 
 export const longitudinalRoute = {
@@ -49,9 +57,7 @@ export const modeInstance = {
   id,
   routeName: 'viewer',
   displayName: i18n.t('Modes:Basic Viewer'),
-  routes: [
-    longitudinalRoute
-  ],
+  routes: [longitudinalRoute],
   extensions: extensionDependencies,
 };
 
